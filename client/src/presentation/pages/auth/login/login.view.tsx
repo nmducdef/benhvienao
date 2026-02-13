@@ -17,7 +17,7 @@ const LoginView = ({ onLogin, isPendingLogin }: Props) => {
   return (
     <div className='w-full'>
       <div className='mb-6 flex items-center gap-3'>
-        <img src='/assets/images/logo-document.png' alt='Logo' className='h-14 w-auto mb-2' />
+        <img src='/assets/images/TOBO.png' alt='Logo' className='h-14 w-auto mb-2' />
         <div>
           <h2 className='text-2xl font-bold text-gray-800 mb-1'>Đăng Nhập</h2>
           <p className='text-gray-500 text-sm'>Vui lòng nhập thông tin để truy cập hệ thống</p>

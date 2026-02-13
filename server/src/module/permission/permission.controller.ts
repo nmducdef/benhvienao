@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CreatePermissionDto } from 'src/module/permission/dto/create-permission.dto';
+import { GetUserPermissionsDto } from 'src/module/permission/dto/user-permission.dto';
 import { PermissionService } from './permission.service';
 
 @ApiBearerAuth('JWT-auth')
@@ -18,5 +19,11 @@ export class PermissionController {
   getPermissionsByRoles(@Req() req: any) {
     const roles = req.user.roles;
     return this.permissionService.getPermissionsByRoles(roles);
+  }
+
+  @Get('functions')
+  async getAllFunctionsWithCommands(@Query() dto: GetUserPermissionsDto) {
+    const result = await this.permissionService.getAllFunctionsWithCommands(dto.userId);
+    return result;
   }
 }

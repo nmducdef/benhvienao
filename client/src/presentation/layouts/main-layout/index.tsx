@@ -1,4 +1,3 @@
-// main-layout.tsx
 import { useIsMobile } from '@/presentation/hooks/useMobile'
 import HeaderLayout from '@/presentation/layouts/main-layout/header-layout'
 import LeftMenu from '@/presentation/layouts/main-layout/left-menu'
@@ -20,13 +19,14 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
   return (
     <Layout className='fixed !font-acumin top-0 bottom-0 left-0 right-0'>
-      <Layout className='relative h-full'>
+      <Layout className='relative h-full flex flex-col'>
         <HeaderLayout isMobile={isMobile} toggleMobileMenu={toggleMobileMenu} />
-        <Layout className='flex-row relative flex-1 overflow-hidden'>
+
+        <Layout className='flex-row relative flex-1 min-h-0'>
           <LeftMenu isMobile={isMobile} mobileMenuVisible={mobileMenuVisible} toggleMobileMenu={toggleMobileMenu} />
-          <Layout.Content className='overflow-auto flex-1 flex flex-col'>
+          <Layout.Content className='overflow-y-auto overflow-x-hidden flex-1'>
             {children || (
-              <div className='flex-1 overflow-hidden rounded-xl bg-[#fff] flex flex-col gap-3 shadow-custom'>
+              <div className='min-h-full rounded-xl bg-[#F7FAFD] flex flex-col gap-3 shadow-custom'>
                 <Outlet />
               </div>
             )}

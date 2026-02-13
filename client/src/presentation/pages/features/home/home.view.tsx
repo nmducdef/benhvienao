@@ -4,74 +4,78 @@ const HomeView = () => {
   const features = [
     {
       icon: Building2,
-      title: 'Quản lý Trung tâm',
-      description: 'Quản lý thông tin trung tâm, cơ sở vật chất, phòng học và lịch hoạt động',
+      title: 'Quản lý cơ sở y tế',
+      description: 'Quản lý bệnh viện, phòng khám, khoa phòng, giường bệnh và trang thiết bị y tế',
       color: 'from-blue-500 to-blue-600'
     },
     {
       icon: Users,
-      title: 'Quản lý Người dùng',
-      description: 'Quản lý giáo viên, nhân viên, phụ huynh với phân quyền chi tiết',
+      title: 'Quản lý nhân sự y tế',
+      description: 'Quản lý bác sĩ, điều dưỡng, kỹ thuật viên với phân quyền và vai trò rõ ràng',
       color: 'from-purple-500 to-purple-600'
     },
     {
       icon: UserCircle,
-      title: 'Quản lý Bệnh nhân',
-      description: 'Hồ sơ chi tiết, lịch sử điều trị và theo dõi tiến triển của trẻ',
+      title: 'Hồ sơ bệnh nhân điện tử (EMR)',
+      description: 'Lưu trữ hồ sơ bệnh án, lịch sử khám chữa bệnh, toa thuốc và kết quả cận lâm sàng',
       color: 'from-green-500 to-green-600'
     },
     {
       icon: Calendar,
-      title: 'Lịch can thiệp',
-      description: 'Sắp xếp lịch trình can thiệp, buổi học và hoạt động hàng ngày',
+      title: 'Khám chữa bệnh từ xa',
+      description: 'Đặt lịch khám online, tư vấn video, tái khám và theo dõi bệnh nhân từ xa',
       color: 'from-orange-500 to-orange-600'
     },
     {
       icon: Activity,
-      title: 'Theo dõi tiến độ',
-      description: 'Đánh giá và ghi nhận sự phát triển của trẻ qua từng giai đoạn',
+      title: 'Theo dõi sức khỏe',
+      description: 'Theo dõi chỉ số sinh tồn, tiến triển điều trị và cảnh báo sớm rủi ro y khoa',
       color: 'from-pink-500 to-pink-600'
     },
     {
       icon: FileText,
-      title: 'Báo cáo & Thống kê',
-      description: 'Tạo báo cáo chi tiết về kết quả điều trị và hoạt động trung tâm',
+      title: 'Báo cáo & phân tích y tế',
+      description: 'Thống kê hoạt động khám chữa bệnh, tài chính và hiệu suất vận hành bệnh viện',
       color: 'from-cyan-500 to-cyan-600'
     }
   ]
 
   const stats = [
-    { label: 'Trung tâm đang sử dụng', value: '150+', icon: Building2 },
-    { label: 'Trẻ được quản lý', value: '5000+', icon: UserCircle },
-    { label: 'Người dùng', value: '10000+', icon: Users },
-    { label: 'Đánh giá tích cực', value: '98%', icon: BarChart3 }
+    { label: 'Bệnh viện & phòng khám', value: '200+', icon: Building2 },
+    { label: 'Bệnh nhân đang theo dõi', value: '50.000+', icon: UserCircle },
+    { label: 'Bác sĩ & nhân viên y tế', value: '12.000+', icon: Users },
+    { label: 'Tỷ lệ hài lòng', value: '99%', icon: BarChart3 }
   ]
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50'>
+      {/* Hero Section */}
       <section className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20'>
         <div className='text-center'>
           <div className='inline-flex items-center space-x-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full mb-6'>
             <Shield className='w-4 h-4' />
-            <span className='text-sm font-medium'>Giải pháp toàn diện cho trung tâm</span>
+            <span className='text-sm font-medium'>Nền tảng bệnh viện ảo toàn diện</span>
           </div>
+
           <h2 className='text-5xl font-bold text-gray-900 mb-6'>
-            Quản lý trung tâm trẻ tự kỷ
+            Bệnh viện ảo
             <br />
             <span className='bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent'>
-              Hiệu quả và Chuyên nghiệp
+              Thông minh – An toàn – Hiệu quả
             </span>
           </h2>
+
           <p className='text-xl text-gray-600 mb-10 max-w-3xl mx-auto'>
-            Hệ thống quản lý toàn diện giúp tối ưu hóa quy trình vận hành, theo dõi tiến trình điều trị và nâng cao chất
-            lượng chăm sóc cho trẻ tự kỷ
+            Hệ thống y tế số giúp kết nối bác sĩ – bệnh nhân – cơ sở y tế, hỗ trợ khám chữa bệnh từ xa, quản lý hồ sơ
+            sức khỏe và tối ưu vận hành
           </p>
+
           <div className='flex items-center justify-center space-x-4'>
             <button className='px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:shadow-2xl transition-all duration-300 font-semibold text-lg'>
-              Bắt đầu ngay
+              Khám thử ngay
             </button>
             <button className='px-8 py-4 bg-white text-gray-700 rounded-xl border-2 border-gray-200 hover:border-blue-500 transition-all duration-300 font-semibold text-lg'>
-              Xem demo
+              Xem mô phỏng hệ thống
             </button>
           </div>
         </div>
@@ -100,7 +104,7 @@ const HomeView = () => {
         <div className='text-center mb-16'>
           <h3 className='text-4xl font-bold text-gray-900 mb-4'>Tính năng nổi bật</h3>
           <p className='text-xl text-gray-600 max-w-2xl mx-auto'>
-            Giải pháp tích hợp đầy đủ các công cụ cần thiết để quản lý trung tâm hiệu quả
+            Bộ giải pháp y tế số tích hợp đầy đủ HIS – EMR – Telemedicine
           </p>
         </div>
 
@@ -125,12 +129,12 @@ const HomeView = () => {
       {/* CTA Section */}
       <section className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20'>
         <div className='bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-center shadow-2xl'>
-          <h3 className='text-4xl font-bold text-white mb-4'>Sẵn sàng nâng cao chất lượng quản lý?</h3>
+          <h3 className='text-4xl font-bold text-white mb-4'>Sẵn sàng chuyển đổi số y tế?</h3>
           <p className='text-xl text-blue-100 mb-8 max-w-2xl mx-auto'>
-            Hàng trăm trung tâm đã tin tưởng sử dụng AutismCare để tối ưu hóa quy trình làm việc
+            Hàng trăm bệnh viện và phòng khám đã tin tưởng sử dụng nền tảng Bệnh viện ảo
           </p>
           <button className='px-10 py-4 bg-white text-blue-600 rounded-xl hover:bg-gray-50 transition-all duration-300 font-bold text-lg shadow-lg'>
-            Đăng ký dùng thử 30 ngày miễn phí
+            Đăng ký trải nghiệm 30 ngày miễn phí
           </button>
         </div>
       </section>
@@ -144,73 +148,77 @@ const HomeView = () => {
                 <div className='w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center'>
                   <Activity className='w-5 h-5 text-white' />
                 </div>
-                <span className='text-white font-bold text-lg'>AutismCare</span>
+                <span className='text-white font-bold text-lg'>Virtual Hospital</span>
               </div>
-              <p className='text-sm'>Giải pháp quản lý trung tâm trẻ tự kỷ toàn diện và chuyên nghiệp</p>
+              <p className='text-sm'>Nền tảng bệnh viện ảo – kết nối y tế thông minh, an toàn và hiệu quả</p>
             </div>
+
             <div>
               <h5 className='text-white font-semibold mb-4'>Sản phẩm</h5>
               <ul className='space-y-2 text-sm'>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Tính năng
                   </a>
                 </li>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Bảng giá
                   </a>
                 </li>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Demo
                   </a>
                 </li>
               </ul>
             </div>
+
             <div>
               <h5 className='text-white font-semibold mb-4'>Hỗ trợ</h5>
               <ul className='space-y-2 text-sm'>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Tài liệu
                   </a>
                 </li>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Liên hệ
                   </a>
                 </li>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
-                    Câu hỏi thường gặp
+                  <a href='#' className='hover:text-white'>
+                    FAQ
                   </a>
                 </li>
               </ul>
             </div>
+
             <div>
               <h5 className='text-white font-semibold mb-4'>Công ty</h5>
               <ul className='space-y-2 text-sm'>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Về chúng tôi
                   </a>
                 </li>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Blog
                   </a>
                 </li>
                 <li>
-                  <a href='#' className='hover:text-white transition-colors'>
+                  <a href='#' className='hover:text-white'>
                     Tuyển dụng
                   </a>
                 </li>
               </ul>
             </div>
           </div>
+
           <div className='border-t border-gray-800 mt-8 pt-8 text-center text-sm'>
-            <p>© 2024 AutismCare. All rights reserved.</p>
+            <p>© 2024 Virtual Hospital Platform. All rights reserved.</p>
           </div>
         </div>
       </footer>

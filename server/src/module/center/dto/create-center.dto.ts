@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsInt, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateCenterDto {
   @ApiProperty({
@@ -13,7 +14,7 @@ export class CreateCenterDto {
   centerName: string;
 
   @ApiPropertyOptional({
-    example: 'Số 123 Nguyễn Trãi, Hà Nội',
+    example: '56 ngõ 236 đường Khương Đình, Thanh Xuân, Hà Nội',
     description: 'Địa chỉ trung tâm',
     maxLength: 255,
   })
@@ -41,4 +42,22 @@ export class CreateCenterDto {
   @IsString()
   @MaxLength(100)
   email?: string;
+
+  @ApiProperty({
+    example: 2,
+    description: 'ID tỉnh / thành phố',
+  })
+  @IsNotEmpty()
+  @Type(() => Number)
+  @IsInt()
+  provinceID: number;
+
+  @ApiProperty({
+    example: 53,
+    description: 'ID quận / huyện',
+  })
+  @IsNotEmpty()
+  @Type(() => Number)
+  @IsInt()
+  districtID: number;
 }

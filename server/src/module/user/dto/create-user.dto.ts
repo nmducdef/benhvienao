@@ -56,4 +56,30 @@ export class CreateUserDto {
   @IsOptional()
   @IsInt()
   centerId?: number;
+
+  @ApiPropertyOptional({
+    example: 'Số 10, Đường Láng Hạ, Đống Đa',
+    description: 'Địa chỉ làm việc chi tiết',
+    maxLength: 255,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  workAddress?: string;
+
+  @ApiPropertyOptional({
+    example: 1,
+    description: 'ID Tỉnh/Thành phố làm việc',
+  })
+  @IsOptional()
+  @IsInt()
+  workProvinceId?: number;
+
+  @ApiPropertyOptional({
+    example: 10,
+    description: 'ID Quận/Huyện làm việc',
+  })
+  @IsOptional()
+  @IsInt()
+  workDistrictId?: number;
 }

@@ -1,10 +1,11 @@
 import PatientManageContainer from '@/presentation/pages/features/quan-ly-he-thong/quan-ly-nguoi-benh/patient-manage.container'
+import { PatientManageContextProvider } from '@/presentation/pages/features/quan-ly-he-thong/quan-ly-nguoi-benh/patient-manager.context'
 
 const PatientManagePage = () => {
   return (
-    <div>
+    <PatientManageContextProvider>
       <PatientManageContainer />
-    </div>
+    </PatientManageContextProvider>
   )
 }
 

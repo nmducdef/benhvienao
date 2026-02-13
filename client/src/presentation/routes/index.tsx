@@ -22,11 +22,39 @@ const UserManagePage = lazy(
 const CenterManagePage = lazy(
   () => import('@/presentation/pages/features/quan-ly-he-thong/quan-ly-trung-tam/center-manage.page')
 )
+const QuanLyPhanQuyenPage = lazy(
+  () => import('@/presentation/pages/features/quan-ly-he-thong/quan-ly-phan-quyen/index.page')
+)
+const QuanLyBacSiPage = lazy(() => import('@/presentation/pages/features/quan-ly-he-thong/quan-ly-bac-si/index.page'))
+
+//QuanLyDanhMuc
+const QuanLyDanhMucDanhGiaPage = lazy(
+  () => import('@/presentation/pages/features/quan-ly-danh-muc/danh-muc-danh-gia/index.page')
+)
+const QuanLyDanhMucHuanLuyenPage = lazy(
+  () => import('@/presentation/pages/features/quan-ly-danh-muc/danh-muc-huan-luyen/index.page')
+)
+
+//QuanLyHoSoYTe
+// const HoSoBenhAnPage = lazy(() => import('@/presentation/pages/features/quan-ly-ho-so-y-te/ho-so-benh-an/index.page'))
+const QuanLyHoSoBenhAnPage = lazy(
+  () => import('@/presentation/pages/features/quan-ly-ho-so-y-te/quan-ly-ho-so-benh-an/index.page')
+)
+
+//QuanLyLichKham
+const LichKhamTheoBacSiPage = lazy(
+  () => import('@/presentation/pages/features/quan-ly-lich-kham/lich-kham-theo-bac-si/index.page')
+)
+const DatKhamChoNguoiBenhPage = lazy(
+  () => import('@/presentation/pages/features/quan-ly-lich-kham/dat-kham-cho-nguoi-benh/index.page')
+)
+
+//QuanLyBaoCao
+const BaoCaoChiPhiPage = lazy(() => import('@/presentation/pages/features/quan-ly-bao-cao/bao-cao-chi-phi/index.page'))
 
 export const RootRouter = createBrowserRouter([
   {
     path: AppRoutes.PUBLIC.AUTH.LOGIN,
-
     element: (
       <PublicRoute>
         <AuthLayout />
@@ -69,6 +97,43 @@ export const RootRouter = createBrowserRouter([
       {
         path: AppRoutes.PRIVATE.QUAN_LY_HE_THONG.QUAN_LY_TRUNG_TAM,
         element: <CenterManagePage />
+      },
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_HE_THONG.QUAN_LY_PHAN_QUYEN,
+        element: <QuanLyPhanQuyenPage />
+      },
+      { path: AppRoutes.PRIVATE.QUAN_LY_HE_THONG.QUAN_LY_BAC_SI, element: <QuanLyBacSiPage /> },
+
+      //Quan ly danh muc
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_DANH_MUC.QUAN_LY_DANH_MUC_DANH_GIA,
+        element: <QuanLyDanhMucDanhGiaPage />
+      },
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_DANH_MUC.QUAN_LY_DANH_MUC_HUAN_LUYEN,
+        element: <QuanLyDanhMucHuanLuyenPage />
+      },
+
+      //Quan ly ho so y te
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_HO_SO_Y_TE.HO_SO_BENH_AN,
+        element: <QuanLyHoSoBenhAnPage />
+      },
+
+      //Quan ly lich kham
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_LICH_KHAM.LICH_KHAM_THEO_BAC_SI,
+        element: <LichKhamTheoBacSiPage />
+      },
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_LICH_KHAM.DAT_KHAM_CHO_NGUOI_BENH,
+        element: <DatKhamChoNguoiBenhPage />
+      },
+
+      //Quan ly bao cao
+      {
+        path: AppRoutes.PRIVATE.QUAN_LY_BAO_CAO.BAO_CAO_CHI_PHI,
+        element: <BaoCaoChiPhiPage />
       }
     ]
   },

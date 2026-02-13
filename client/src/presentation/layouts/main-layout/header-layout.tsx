@@ -1,8 +1,9 @@
 import LocalStorageServiceImpl from '@/infrastructure/services/LocalStorageServiceImpl'
+import { useGetProfile } from '@/presentation/hooks/user/useGetProfile'
 import { AppRoutes } from '@/shared/appRoutes'
 import { Constants } from '@/shared/constants'
-import { BellOutlined, LogoutOutlined, MenuOutlined, UserOutlined } from '@ant-design/icons'
-import { Avatar, Badge, Button, Dropdown, Layout, Space, type MenuProps } from 'antd'
+import { LogoutOutlined, MenuOutlined, UserOutlined } from '@ant-design/icons'
+import { Avatar, Button, Dropdown, Layout, Space, type MenuProps } from 'antd'
 import { useNavigate } from 'react-router-dom'
 
 const { Header: AntHeader } = Layout
@@ -16,8 +17,7 @@ const HeaderLayout = ({ isMobile, toggleMobileMenu }: HeaderLayoutProps) => {
   const navigate = useNavigate()
   const localStorageService = new LocalStorageServiceImpl()
 
-  const userName = 'Nguyễn Văn A'
-  const userRole = 'Quản trị viên'
+  const { query: queryProfile } = useGetProfile()
 
   const handleLogout = () => {
     localStorageService.removeStorage(Constants.API_TOKEN_STORAGE)
@@ -43,7 +43,7 @@ const HeaderLayout = ({ isMobile, toggleMobileMenu }: HeaderLayoutProps) => {
   ]
 
   return (
-    <AntHeader className='bg-white shadow-sm px-4 flex items-center justify-between h-16 sticky top-0 z-10'>
+    <AntHeader className='bg-[#ccc] shadow-sm px-4 flex items-center justify-between h-16 sticky top-0 z-10'>
       <div className='flex items-center gap-4'>
         {isMobile && (
           <Button
@@ -54,10 +54,10 @@ const HeaderLayout = ({ isMobile, toggleMobileMenu }: HeaderLayoutProps) => {
           />
         )}
         <div className='flex items-center gap-2'>
-          <img src='/assets/images/logo-document.png' alt='Logo' className='h-8 w-auto' />
+          <img src='/assets/images/TOBO.png' alt='Logo' className='w-7 h-auto' />
           {!isMobile && (
             <div>
-              <h1 className='text-lg font-bold text-[#22577A]'>NEURONLink</h1>
+              <h1 className='text-lg font-bold text-[#22577A]'>BỆNH VIỆN ẢO</h1>
               <p className='text-xs text-gray-500 -mt-1'>Hệ thống quản lý</p>
             </div>
           )}
@@ -65,17 +65,13 @@ const HeaderLayout = ({ isMobile, toggleMobileMenu }: HeaderLayoutProps) => {
       </div>
 
       <Space size='large'>
-        <Badge count={5} size='small'>
-          <Button type='text' icon={<BellOutlined />} className='text-lg hover:bg-gray-100' />
-        </Badge>
-
         <Dropdown menu={{ items: userMenuItems }} placement='bottomRight' arrow>
-          <div className='flex items-center gap-2 cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-lg transition-all'>
-            <Avatar size={36} icon={<UserOutlined />} className='bg-[#22577A]' />
+          <div className='flex items-center gap-2 cursor-pointer hover:bg-gray-100 px-3 py-1 rounded-lg transition-all'>
+            <Avatar size={36} icon={<UserOutlined />} className='bg-[#2A3A5E]' />
             {!isMobile && (
               <div className='text-left'>
-                <div className='text-sm font-semibold text-gray-800'>{userName}</div>
-                <div className='text-xs text-gray-500'>{userRole}</div>
+                <div className='text-sm font-semibold text-gray-800'>{queryProfile.data?.results.FullName}</div>
+                <div className='text-xs text-gray-500'>{queryProfile.data?.results.Email}</div>
               </div>
             )}
           </div>

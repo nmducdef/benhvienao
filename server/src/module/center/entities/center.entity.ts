@@ -20,6 +20,12 @@ export class CenterEntity {
   @Column({ type: 'nvarchar', length: 20, default: 'ACTIVE' })
   Status: string;
 
+  @Column({ type: 'int' })
+  ProvinceID: number;
+
+  @Column({ type: 'int' })
+  DistrictID: number;
+
   @CreateDateColumn({ type: 'datetime2' })
   CreatedAt: Date;
 }

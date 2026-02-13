@@ -23,6 +23,15 @@ export class UserEntity {
   @Column({ type: 'int', nullable: true })
   CenterID?: number;
 
+  @Column({ type: 'nvarchar', length: 255, nullable: true })
+  WorkAddress?: string;
+
+  @Column({ type: 'int', nullable: true })
+  WorkProvinceID?: number;
+
+  @Column({ type: 'int', nullable: true })
+  WorkDistrictID?: number;
+
   @Column({ type: 'nvarchar', length: 20, default: 'ACTIVE' })
   Status: string;
 

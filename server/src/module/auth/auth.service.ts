@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { LoginDto } from 'src/module/auth/dto/login.dto';
 import { UserService } from 'src/module/user/user.service';
 import { HashingService } from 'src/shared/services/hashing.service';
@@ -16,13 +16,17 @@ export class AuthService {
     const user = await this.userService.findByUsername(loginRequestDto.username);
 
     if (!user) {
-      throw new UnauthorizedException('Sai tài khoản hoặc mật khẩu');
+      throw new BadRequestException('Tài khoản không tồn tại.');
+    }
+
+    if (user.Status === 'INACTIVE') {
+      throw new BadRequestException('Tài khoản đã bị khóa hoặc ngừng hoạt động');
     }
 
     const isPasswordValid = await this.hashingServer.compare(loginRequestDto.password, user.Password);
 
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Sai tài khoản hoặc mật khẩu');
+      throw new BadRequestException('Sai tài khoản hoặc mật khẩu');
     }
 
     const roles = await this.userService.findRolesByUserId(user.UserID);
@@ -31,12 +35,17 @@ export class AuthService {
       sub: user.UserID,
       username: user.Username,
       center: user.CenterID,
+      province: user.WorkProvinceID,
       roles,
     };
 
     const accessToken = await this.tokenService.signAccessToken(payload);
     const refreshToken = await this.tokenService.signRefreshToken(payload);
 
-    return { accessToken, refreshToken, roles };
+    return {
+      accessToken,
+      refreshToken,
+      roles,
+    };
   }
 }

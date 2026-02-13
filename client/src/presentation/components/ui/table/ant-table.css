@@ -1,0 +1,104 @@
+.table-common {
+  --row-even-bg: #e8ebed;
+  --row-odd-bg: #ffffff;
+  --row-fg: #2c3e50;
+  --row-hover-bg: #d1d8dd;
+  --header-bg: #495470;
+  --header-text: #ffffff;
+  overflow-x: hidden;
+}
+
+.table-common .ant-table-thead > tr > th {
+  background-color: var(--header-bg) !important;
+  color: var(--header-text) !important;
+  font-weight: 600 !important;
+}
+
+.table-common .ant-table-tbody > tr.row-parent > td {
+  background-color: #ffffff !important;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.table-common .ant-table-tbody > tr.row-child-even > td {
+  background-color: var(--row-even-bg);
+  color: var(--row-fg);
+}
+
+.table-common .ant-table-tbody > tr.row-child-odd > td {
+  background-color: var(--row-odd-bg);
+  color: var(--row-fg);
+}
+
+.table-common .ant-table-tbody > tr.row-child-even:hover > td,
+.table-common .ant-table-tbody > tr.row-child-odd:hover > td {
+  background-color: var(--row-hover-bg) !important;
+  color: var(--row-fg) !important;
+}
+
+.table-common .ant-table-tbody > tr.row-parent:hover > td {
+  background-color: #ffffff !important;
+}
+
+.table-common .ant-table-tbody > tr:not(.row-parent) > td {
+  padding: 3px 8px !important;
+}
+
+.react-resizable {
+  position: relative;
+}
+
+.react-resizable-handle {
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  right: -5px;
+  bottom: 0;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+.react-resizable-handle:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.table-common .ant-table-thead > tr > th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-common .ant-table-tbody > tr > td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-common {
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.table-common .ant-table-container {
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.table-common .ant-table-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.table-common .ant-table-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.table-common .ant-table-body::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.table-common .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

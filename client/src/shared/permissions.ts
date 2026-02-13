@@ -1,5 +1,5 @@
 export enum Roles {
-  ADMIN = 'ADMIN',
-  MANAGER = 'MANAGER',
-  VIEWER = 'VIEWER'
+    ADMIN = 'ADMIN',
+    MANAGER = 'MANAGER',
+    VIEWER = 'VIEWER'
 }

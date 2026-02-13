@@ -1,9 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 * {
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Google Sans', 'Roboto', 'Inter', sans-serif !important;
+}
+
+.ant-drawer-right .ant-drawer-content-wrapper {
+  top: 10px !important;
+  bottom: 10px !important;
+  right: 10px !important;
+}
+
+.ant-drawer-right .ant-drawer-section {
+  border-radius: 30px;
+}
+
+.drawer-chi-tiet.ant-drawer-right .ant-drawer-content-wrapper {
+  top: 10px !important;
+  bottom: 10px !important;
+  right: 740px !important;
+  left: auto !important;
+}
+
+.drawer-chi-tiet .ant-drawer-content {
+  border-radius: 12px !important;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+@media (max-width: 1024px) {
+  .drawer-chi-tiet.ant-drawer-right .ant-drawer-content-wrapper {
+    right: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+  }
+
+  .ant-drawer-right .ant-drawer-content-wrapper {
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+  }
 }
